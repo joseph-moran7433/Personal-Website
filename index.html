@@ -5133,10 +5133,10 @@ const projects = [
     date: "Currently working on it",
     sortKey: 202611,
     title: "Do Defense Stocks Move Before the Deal?",
-    desc: "MA491 project three: an event study testing whether defense stock prices or trading volume move abnormally in the days before large DoD contract awards and arms sale notifications are made public. Tested three ways: on average, company by company, and deal by deal. Steps 1&ndash;6 done on 426 deals across 9 firms (2010&ndash;2026): no run-up found, and the verdict holds under 44 one-change sensitivity runs.",
+    desc: "MA491 project three: an event study testing whether defense stock prices or trading volume move abnormally in the days before large DoD contract awards and arms sale notifications are made public. Main test: each deal's 15 trading days before the news are ranked against 15-day stretches from random dates in the same company's own history. If deals were ordinary, 5% would land in the top 5%. Of 323 deals at 9 firms (2010&ndash;2026), 11 do (16 by chance): no run-up on average, at any one company, or deal by deal.",
     tags: ["Event Study", "Python", "war.gov", "USAspending", "yfinance"],
     detail: {
-      summary: "<strong>Short answer: no run-up.</strong> Across 426 large DoD contracts and arms sales at 9 public defense firms (2010&ndash;2026), the stock does not beat its expected path in the two trading weeks before the news: not on average, not at any one company, and not in a small group of deals. That still holds when each input or assumption is changed one at a time. The page follows the study in order: the question (Step 1), the data (Step 2), how the news travels (Step 3), the models (Step 4), a method check and the real results (Step 5), and the stress test (Step 6). Every number comes from a script and a source I can point to.",
+      summary: "<strong>Short answer: no run-up.</strong> Each deal's 15 trading days before the news are compared with thousands of random 15-day stretches from the same company's own history (2010&ndash;2026). If deals were ordinary, 5% of them would land in the top 5% of those stretches. Of 323 large DoD contracts and arms sales at 9 public defense firms, 11 do, against 16 by chance (p = 0.93). No company has more than chance, and trading volume is normal. If anything the deals sit slightly <em>below</em> the middle of the random stretches, the opposite of a leak. The page follows the study in order: the question (Step 1), the data (Step 2), how the news travels (Step 3), the models (Step 4), the main random-date test and the supporting tests (Step 5), and the stress test (Step 6). Every number comes from a script and a source I can point to.",
       sections: [
         {
           label: "Where This Stands",
@@ -5144,35 +5144,36 @@ const projects = [
           body: `<table class="dl-table">
             <tr><th>Step</th><th>Status</th></tr>
             <tr><td>1. Research question</td><td>Settled: asked on average, by company, and by deal</td></tr>
-            <tr><td>2. Data</td><td>426 clean deals (588 before the earnings screen), 9 firms, 2010&ndash;2026</td></tr>
+            <tr><td>2. Data</td><td>323 deals with a clean 15-day trace for the main test; 426 for the supporting tests (588 before the earnings screen); 9 firms, 2010&ndash;2026</td></tr>
             <tr><td>3. Research</td><td>Done (announcement process + prior studies)</td></tr>
-            <tr><td>4. Candidate models</td><td>Done: 5 normal-return models &times; 5 detection tests, each broken out below</td></tr>
-            <tr><td>5. Scoring</td><td>Done: planted run-ups decide the models</td></tr>
-            <tr><td>6. Sensitivity</td><td>Done: 44 one-change re-runs plus a press check on the standout deals; verdict holds</td></tr>
+            <tr><td>4. Candidate models</td><td>Done: 5 normal-return models; main test = rank each deal among its company's random dates; 5 supporting tests</td></tr>
+            <tr><td>5. Scoring + results</td><td>Done: planted run-ups check every test; main test finds no run-up</td></tr>
+            <tr><td>6. Sensitivity</td><td>Done: 21 one-change runs of the main test, 44 of the supporting tests, press check on the standout deals; verdict holds</td></tr>
             <tr><td>7. Presentation</td><td>Not started</td></tr>
           </table>
           <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin:1.2rem 0 0.3rem">Six terms used on every chart below</p>
           <div class="dl-asm-std">
-            <div><b>Day 0.</b> The first trading day a deal is public. Days &minus;10 to &minus;1 are the two trading weeks before it, where a leak would show.</div>
+            <div><b>Day 0.</b> The first trading day a deal is public. Days &minus;15 to &minus;1 are the three trading weeks before it, where a leak would show: the deal's <em>trace</em>.</div>
             <div><b>Expected return.</b> What the stock should have done that day, given the market and the other big defense primes (model M4, Step 4).</div>
-            <div><b>Abnormal return.</b> Actual minus expected. Positive = the stock beat its peers. Added up over days &minus;10 to &minus;1 it is the deal's <em>run-up</em>.</div>
-            <div><b>Ordinary days.</b> Random dates for the same firm with no deal. They are the yardstick for &ldquo;normal&rdquo; in every test.</div>
-            <div><b>p-value.</b> Share of ordinary days with a run-up at least this big. Under 0.05 = an unusual run-up; near 1 = an unusual drop.</div>
-            <div><b>Drift-down.</b> The mirror image of a leak: more deals than chance falling into their firm's bottom 5% before the news.</div>
+            <div><b>Abnormal return.</b> Actual minus expected. Positive = the stock beat its peers. Added up over the trace it is the deal's <em>run-up</em>.</div>
+            <div><b>Random dates.</b> Every trading day in the same company's history (2010&ndash;2026) that passes the same screens as a deal. Their traces show what a normal 15-day stretch looks like for that stock.</div>
+            <div><b>Percentile rank.</b> Where a deal's run-up falls among its company's random-date run-ups. 95 or more = top 5% (an unusual run-up); under 5 = bottom 5% (an unusual drop).</div>
+            <div><b>Drift-down.</b> The mirror image of a leak: deals sitting lower than their company's random dates before the news.</div>
           </div>`,
           stats: [
-            { num: "426", label: "clean deals, 9 firms, 2010&ndash;2026" },
-            { num: "0 of 9", label: "firms with a pre-announcement run-up" },
-            { num: "0 of 44", label: "sensitivity runs where the average or firm-by-firm test finds a run-up" },
-            { num: "4 of 5", label: "strongest single-deal run-ups traced to public news (election, COVID crash, earnings)" }
+            { num: "323", label: "deals with a clean 15-day trace, 9 firms, 2010&ndash;2026" },
+            { num: "11 vs. 16", label: "deals in their company's top 5% vs. chance (p = 0.93)" },
+            { num: "0 of 9", label: "firms with more top-5% deals than chance" },
+            { num: "0 of 21", label: "one-change runs of the main test that find a run-up" }
           ]
         },
         {
           label: "Step 1: Question",
           heading: "The question, and the three ways it is asked",
-          body: `<p>Do abnormal returns or abnormal trading volume show up in days &minus;10 to &minus;1 before a major DoD contract or arms sale goes public? Day 0 (the first trading day after the post) and days +1 to +5 are reported beside it to show the shape: a run-up followed by a flat day 0 would look like full leakage. The windows are reported side by side, with no day-0 gate.</p>
+          body: `<p>Do abnormal returns or abnormal trading volume show up in days &minus;15 to &minus;1 before a major DoD contract or arms sale goes public? Day 0 (the first trading day after the post) and days +1 to +5 are reported beside it to show the shape: a run-up followed by a flat day 0 would look like full leakage. The windows are reported side by side, with no day-0 gate.</p>
+          <p><strong>The yardstick is the company's own history.</strong> Nothing is called &ldquo;anomalous&rdquo; in advance. Random dates from across each company's 2010&ndash;2026 history give thousands of 15-day stretches of ordinary trading. Each deal's stretch is ranked among them, and the test asks whether deals land in the extreme end more often than they should: if deals are ordinary, 5% land in the top 5%.</p>
           <p>Leakage doesn't have to show up everywhere, so the question is asked three ways. <strong>On average:</strong> do deals in general run up? <strong>By company:</strong> does one firm's stock run up before its deals even if the others don't? <strong>By deal:</strong> are there more extreme run-ups than chance would give? If only a few of 426 deals leaked, they would disappear into the average, so the last two get their own tests.</p>
-          <p>Every result is set beside two comparisons: the same window before each firm's own earnings releases (a public announcement the market clearly reacts to), and random ordinary days for the same firm. Only publicly traded firms can show leakage in a stock price (A10), so the study covers public firms whose revenue is mostly defense; together they win 34&ndash;44% of DoD contract dollars. The setup matches known cases of trading ahead of news: stocks drift up before scheduled Fed announcements (Lucca &amp; Moench 2015), merger targets run up before deals, and illegal insider trades move prices (Meulbroek 1992). A contract award is also a scheduled government announcement that a few people know early. A later extension adds the losing public bidders on competitive awards: the winner rising and the loser falling before day 0 would be much harder to explain away.</p>
+          <p>Every result is set beside two comparisons: the same window before each firm's own earnings releases (a public announcement the market clearly reacts to), and random dates for the same firm. Only publicly traded firms can show leakage in a stock price (A10), so the study covers public firms whose revenue is mostly defense; together they win 34&ndash;44% of DoD contract dollars. The setup matches known cases of trading ahead of news: stocks drift up before scheduled Fed announcements (Lucca &amp; Moench 2015), merger targets run up before deals, and illegal insider trades move prices (Meulbroek 1992). A contract award is also a scheduled government announcement that a few people know early. A later extension adds the losing public bidders on competitive awards: the winner rising and the loser falling before day 0 would be much harder to explain away.</p>
           <p><strong>Who decides:</strong> the people who own DoD's contract-announcement rules (DFARS 205.303; Army supplement AFARS 5105.303 bars releasing the winner's identity, even to a Member of Congress, before the public announcement), plus the DoD IG and the armed services committees. Public data can't prove insider trading. Findings will be worded as "consistent with information leakage" or "no evidence of leakage."</p>
           <p><strong>Assumptions.</strong> Ten assumptions sit under the study. Five are standard event-study setup and are handled by design. The other five can change the answer, so each was re-tested in Step 6; the result is on each card.</p>
           <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin-bottom:0.2rem">Standard setup, handled by design</p>
@@ -5180,7 +5181,7 @@ const projects = [
             <div><b>A2 Timing.</b> Contracts post after the 4 PM close (verified 5:00&ndash;5:12 PM ET), so day 0 is the next trading day.</div>
             <div><b>A4 Normal days.</b> A stock's normal move can be predicted from the market and its peers over the prior year (days &minus;250 to &minus;41).</div>
             <div><b>A6 Other news.</b> Earnings releases near a deal can be found (SEC 8-K filings) and those deals set aside.</div>
-            <div><b>A7 Independence.</b> Same-firm deals within 10 trading days are merged into one event, so no deal is counted twice.</div>
+            <div><b>A7 Independence.</b> A deal counts only if no other deal of the same firm went public inside its 15-day trace, so no trace holds another deal's news. (The supporting tests merge same-firm deals within 10 trading days.)</div>
             <div><b>A10 Public firms only.</b> Only a traded stock can show leakage. The study firms win 34&ndash;44% of DoD contract dollars.</div>
           </div>
           <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin-bottom:0.2rem">The five that can change the answer</p>
@@ -5192,10 +5193,10 @@ const projects = [
             <div class="dl-3col"><div><small>Why it matters</small>Too low and the sample fills with deals nobody would trade on; too high and too few deals are left to detect anything.</div>
             <div><small>Where it's shaky</small>1% is a judgment call. For the big four that is a $0.25&ndash;0.8B deal (2010&ndash;2026); for Textron about $0.1&ndash;0.14B.</div>
             <div><small>Step 6 result</small>Re-run at 0.5%, 2% and 5%. A real leak should grow with deal size; no cut-off shows a run-up.</div></div></div>
-          <div class="dl-asm-card"><h4>A5 &middot; Leakage shows up as an up move or extra volume in days &minus;10 to &minus;1</h4>
+          <div class="dl-asm-card"><h4>A5 &middot; Leakage shows up as an up move or extra volume in days &minus;15 to &minus;1</h4>
             <div class="dl-3col"><div><small>Why it matters</small>The tests only look where they are told. A leak 30 days out, or one that only shows in options, would be missed.</div>
             <div><small>Where it's shaky</small>Arms sales get 20&ndash;40 days of committee review before the formal notice, so their leak window may be longer.</div>
-            <div><small>Built in + Step 6</small>Three shapes are tested (every deal, one firm, a few deals), arms sales also over &minus;40 to &minus;1, and Step 6 tries &minus;3, &minus;5, &minus;20 and &minus;40. Same answer.</div></div></div>
+            <div><small>Built in + Step 6</small>Three shapes are tested (every deal, one firm, a few deals), arms sales also over &minus;40 to &minus;1, and the checks try &minus;3, &minus;5, &minus;10, &minus;20 and &minus;40. Same answer.</div></div></div>
           <div class="dl-asm-card"><h4>A8 &middot; The dollar value reflects the deal's real worth</h4>
             <div class="dl-3col"><div><small>Why it matters</small>Deal size sets which deals count (A3) and which are "large."</div>
             <div><small>Where it's shaky</small>USAspending gives dollars obligated that day; war.gov gives the ceiling. The $22.2B submarine deal had $3.2B obligated.</div>
@@ -5291,7 +5292,7 @@ const projects = [
             <tr><td>V2 volume</td><td>No regression: mean-adjusted model on log volume</td><td>Log volume vs. its own normal, minus SPY's</td><td>(ln v &minus; normal) &minus; (ln v<sub>SPY</sub> &minus; normal)</td><td>Sees trading interest even when the price doesn't move</td></tr>
           </table>
           <div class="dl-callout" style="--c:#1baf7a"><strong>Reading an abnormal return.</strong> It is <em>actual minus expected</em>, not the price change. A negative abnormal return doesn't mean the stock fell: if the market and the other primes point to +0.5% and the firm gains +0.3%, its abnormal return is &minus;0.2%. The firm still went up, just by less than its peers. A leak would show as the firm beating its expected path before the news.</div>
-          <p><strong>Layer 2: how the abnormal moves become a verdict.</strong> Five tests, each built for a different shape of leakage. All are one-sided: a leaked win pushes the price up. Colors match the method-check chart below. The results also report the mirror image, a <strong>drift-down count</strong> (deals in their firm's bottom 5%), so an unusual move the other way isn't missed.</p>
+          <p><strong>Layer 2: how the abnormal moves become a verdict.</strong> The <strong>main test</strong> ranks each deal's 15-day run-up among random dates from its own company's history and counts how many deals land in the top 5% (next section). Five <strong>supporting tests</strong>, run on days &minus;10 to &minus;1, each look for a different shape of leakage. All are one-sided: a leaked win pushes the price up. Colors match the method-check chart below. The results also report the mirror image, a <strong>drift-down count</strong> (deals in their firm's bottom 5%), so an unusual move the other way isn't missed.</p>
           <div class="dl-tests">
             <div class="dl-test" style="--c:#2a78d6"><b>Average test</b>Do deals run up on average? Averages the standardized run-up over all 426 deals (pooled Stouffer z-test).<em>Catches: a small leak on every deal.</em></div>
             <div class="dl-test" style="--c:#eb6834"><b>Firm-by-firm test</b>Does any one company run up? No company is picked in advance. Every firm is scored on its own deals against its own ordinary days, then the top firm of the 9 is judged against the top of 9 on ordinary days, so looking at 9 firms is paid for (max-statistic test).<em>Catches: a leak at one company.</em></div>
@@ -5308,9 +5309,92 @@ const projects = [
           <p style="font-size:0.85rem">Each deal's own p-value compares its run-up to the same firm's ordinary days with the same year and quarter-end timing. Every test's 5% cut-off comes from 2,000 studies resampled from real ordinary days with the real firm mix, so no normal distribution is assumed. Script: <code>defense-leakage/scripts/step45_models.py</code>.</p>`
         },
         {
-          label: "Step 5: Scoring (method check)",
+          label: "Step 5: Main Test",
+          heading: "Main test: does a deal's run-up stand out from its own company's random dates?",
+          body: `<div class="dl-callout" style="--c:#2a78d6"><strong>REAL DATA: the main finding.</strong> Each of the 323 deals is ranked against 15-day stretches from random dates in its own company's history. Nothing is labeled anomalous ahead of time: &ldquo;extreme&rdquo; just means the top 5% of what that stock normally does over 15 days.</div>
+          <div class="dl-steps">
+            <div class="dl-step"><span class="n">Step 1</span><b>Pick random dates from the company's history</b>Every trading day of the same firm, 2010&ndash;2026, that passes the screens a deal passes: no deal of that firm goes public inside its trace, no earnings release in days &minus;15 to +5. That gives 457&ndash;2,724 dates per firm, spread over every year the firm is in the study.</div>
+            <div class="dl-step"><span class="n">Step 2</span><b>Build a 15-day trace for each date</b>Abnormal return (M4) added up over days &minus;15 to &minus;1, scaled by the stock's own noise in the year before, so a calm year and 2020 compare fairly. Each deal gets the same trace.</div>
+            <div class="dl-step"><span class="n">Step 3</span><b>Rank each deal, count the extremes</b>Its percentile among that firm's random traces with the same quarter-end status (58% of these deals fall in Mar/Jun/Sep/Dec). Each deal is ranked against 209&ndash;1,726 random dates (median 792). If deals are ordinary, 5% land in the top 5% (16 of 323) and ranks spread evenly from 0 to 100. A leak piles deals up at the top.</div>
+          </div>
+          <div class="dl-fig"><img src="assets/defense-leakage/trace_fan.png" alt="Cumulative abnormal return over days -15 to -1: grey bands for random dates, blue lines for the real deals' median and percentiles"><div class="dl-notes"><h4>How to read it</h4><div class="dl-key"><i class="" style="background:#d3d2cc"></i><span><b>Grey bands:</b> 15-day traces from random dates, same firms and quarter-end mix: middle 50% (dark) and 90% (light). Dashed = median.</span></div><div class="dl-key"><i class="line" style="background:#2a78d6"></i><span><b>Thick blue:</b> the median real deal. <b>Thin blue:</b> real deals' 5th, 25th, 75th and 95th percentiles.</span></div><div class="dl-take"><b>What it tells us:</b> The deals' traces fill the same fan as ordinary trading. A leak would push the top blue line above the grey band; instead the deals' 95th percentile ends at +5.6% against +6.2% for random dates. The bottom line runs a little lower (&minus;8.5% vs. &minus;6.4%).</div></div></div>
+          <div class="dl-fig"><img src="assets/defense-leakage/trace_ranks.png" alt="Histogram of the deals' percentile ranks in 20 bins with the chance level and chance range"><div class="dl-notes"><h4>How to read it</h4><div class="dl-key"><i class="" style="background:#2a78d6"></i><span><b>Bars:</b> deals per 5-point slice of percentile rank (0 = lowest of the firm's random dates, 100 = highest).</span></div><div class="dl-key"><i class="" style="background:#eb6834"></i><span><b>Orange:</b> top 5%, where a leak would pile up. <b>Purple:</b> bottom 5%.</span></div><div class="dl-key"><i class="" style="background:#d3d2cc"></i><span><b>Grey band:</b> 90% chance range for any one bar. Dashed = 16.1, the chance count.</span></div><div class="dl-take"><b>What it tells us:</b> The top-5% bar holds 11 deals, below the chance level of 16. The bottom bar holds 21, inside the range. Ranks are close to even overall (chi-square p = 0.05), with a slight lean to the left half.</div></div></div>
+          <div class="dl-fig"><img src="assets/defense-leakage/trace_counts.png" alt="Distribution of top-5% and bottom-5% counts in 10,000 studies of random dates, with the real counts marked"><div class="dl-notes"><h4>The test itself</h4><div class="dl-key"><i class="" style="background:#d3d2cc"></i><span><b>Grey bars:</b> 10,000 studies where every deal is swapped for a random date of the same firm. How many land in the 5% tail by chance.</span></div><div class="dl-key"><i class="line" style="background:#eb6834"></i><span><b>Orange (left):</b> real deals in the top 5%. <b>Purple (right):</b> in the bottom 5%.</span></div><div class="dl-take"><b>What it tells us:</b> A leak would put the orange line far right of the grey hill. It sits left of center: 11 deals, p = 0.93 (exact binomial 0.93). Chance alone gives 10&ndash;23 deals 90% of the time.</div></div></div>
+          <table class="dl-table">
+            <tr><th>Test (days &minus;15 to &minus;1)</th><th>Chance gives</th><th>Real deals</th><th>p</th></tr>
+            <tr class="dl-win"><td><strong>Top-5% count</strong> (a few deals leak)</td><td>16.2 (90% range 10&ndash;23)</td><td>11</td><td>0.93</td></tr>
+            <tr><td>Mean rank (every deal leaks a little)</td><td>50</td><td>45.6</td><td>1.00; lower than normal: 0.003</td></tr>
+            <tr><td>By company (one firm leaks)</td><td>5% of each firm's deals</td><td>Top: General Dynamics, 3 of 43</td><td>0.35; across 9 firms 0.92</td></tr>
+            <tr><td>Bottom-5% count (drops)</td><td>16.2</td><td>21</td><td>0.12</td></tr>
+            <tr><td>Trading volume, top-5% count</td><td>16.2</td><td>14</td><td>0.72</td></tr>
+          </table>
+          <p style="font-size:0.85rem">p = share of the 10,000 random-date studies at least as extreme as the real deals. The by-company line pays for looking at 9 firms: the smallest firm p is judged against the smallest of 9 in random-date studies.</p>
+          <div class="dl-fig"><img src="assets/defense-leakage/trace_firms.png" alt="Per firm: deals in the firm's top 5%, the chance level and the 90% chance range"><div class="dl-notes"><h4>By company</h4><div class="dl-key"><i class="dot" style="background:#2a78d6"></i><span><b>Dot:</b> that firm's deals in its own top 5%.</span></div><div class="dl-key"><i class="line" style="background:#0b0b0b"></i><span><b>Black tick:</b> chance, 5% of the firm's deals.</span></div><div class="dl-key"><i class="" style="background:#d3d2cc"></i><span><b>Grey bar:</b> 90% chance range. Right: count and firm p.</span></div><div class="dl-take"><b>What it tells us:</b> Every firm sits inside its chance range. The highest, General Dynamics (3 of 43), has p = 0.35, and 0.92 once the 9 firms are paid for.</div></div></div>
+          <p><strong>The 11 deals in the top 5%.</strong> Chance alone puts about 16 here, so these are what ordinary trading produces. They're listed so none is hidden:</p>
+          <table class="dl-table">
+            <tr><th>Firm</th><th>Day 0</th><th>Deal</th><th>Run-up</th><th>Rank</th><th>Public news in the trace</th></tr>
+            <tr><td>Lockheed</td><td style="white-space:nowrap">2022-03-16</td><td>Arms sale, 1.4% of revenue</td><td>+9.1%</td><td>100.0</td><td>Trace Feb 23 &ndash; Mar 15, 2022: Russia invades Ukraine Feb 24</td></tr>
+            <tr><td>General Dynamics</td><td style="white-space:nowrap">2025-03-12</td><td>Contract, 3.7% of revenue</td><td>+9.3%</td><td>99.7</td><td>Early-March 2025 defense rebound (Step 6 press check)</td></tr>
+            <tr><td>L3Harris</td><td style="white-space:nowrap">2025-06-03</td><td>Contract, 1.3% of revenue</td><td>+8.5%</td><td>99.5</td><td>Not press-checked</td></tr>
+            <tr><td>Lockheed</td><td style="white-space:nowrap">2015-02-25</td><td>Contract, 1.1% of revenue</td><td>+4.7%</td><td>98.6</td><td>Not press-checked</td></tr>
+            <tr><td>Boeing</td><td style="white-space:nowrap">2023-11-29</td><td>Contract, 3.5% of revenue</td><td>+10.4%</td><td>97.9</td><td>Not press-checked</td></tr>
+            <tr><td>Northrop</td><td style="white-space:nowrap">2026-08-19</td><td>Arms sale, 10.7% of revenue</td><td>+6.9%</td><td>97.8</td><td>Not press-checked</td></tr>
+            <tr><td>General Dynamics</td><td style="white-space:nowrap">2012-12-17</td><td>Arms sale, 2.0% of revenue</td><td>+4.7%</td><td>97.4</td><td>Not press-checked</td></tr>
+            <tr><td>General Dynamics</td><td style="white-space:nowrap">2018-03-13</td><td>Contract, 2.2% of revenue</td><td>+3.9%</td><td>96.7</td><td>Not press-checked</td></tr>
+            <tr><td>Textron</td><td style="white-space:nowrap">2011-09-21</td><td>Contract, 1.2% of revenue</td><td>+8.9%</td><td>96.5</td><td>No coverage found (Step 6 press check)</td></tr>
+            <tr><td>Huntington Ingalls</td><td style="white-space:nowrap">2020-04-06</td><td>Contract, 6.0% of revenue</td><td>+6.4%</td><td>95.9</td><td>COVID crash and rebound</td></tr>
+            <tr><td>L3Harris</td><td style="white-space:nowrap">2025-10-01</td><td>Arms sale, 3.6% of revenue</td><td>+5.2%</td><td>95.1</td><td>Not press-checked</td></tr>
+          </table>
+          <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin:1.2rem 0 0.3rem">Method check</p>
+          <p><strong>A known event:</strong> run the same ranking on day 0 of 553 earnings releases (a public announcement the market reacts to). 61% of their price moves and 50% of their volume land in the top 5% of the firm's random days, against 5% by chance. The ranking sees a real reaction when there is one.</p>
+          <div class="dl-fig"><img src="assets/defense-leakage/trace_power.png" alt="Detection rate of the top-5% count and mean rank as the share of deals given a planted run-up grows"><div class="dl-notes"><h4>Planted run-ups</h4><div class="dl-key"><i class="line" style="background:#eb6834"></i><span><b>Orange:</b> top-5% count.</span></div><div class="dl-key"><i class="line" style="background:#2a78d6"></i><span><b>Blue:</b> mean rank. Solid = +5% planted, dashed = +3%.</span></div><div class="dl-key"><i class="dash" style="background:#52514e"></i><span><b>Dashed 80%:</b> the usual target. Dotted 5% = false alarms.</span></div><div class="dl-take"><b>What it tells us:</b> Random-date studies, with a run-up of known size added to a share of the deals and scored by the same rules. The top-5% count passes 80% once about 9% of deals (about 30) run up 5%. A 3% run-up needs about 20% of deals. With nothing planted, each test flags 4%&ndash;5% of studies, at or under the 5% target.</div></div></div>
+          <table class="dl-table">
+            <tr><th>Planted leak</th><th>Top-5% count</th><th>Mean rank</th><th>By company</th></tr>
+            <tr><td>10% of deals +5%</td><td class="dl-win">86%</td><td>69%</td><td>53%</td></tr>
+            <tr><td>Every deal +0.5%</td><td>32%</td><td class="dl-win">90%</td><td>18%</td></tr>
+            <tr><td>Every deal +1%</td><td>82%</td><td class="dl-win">100%</td><td>47%</td></tr>
+            <tr><td>One firm, every deal +4%</td><td>58%</td><td>60%</td><td class="dl-win">84%</td></tr>
+            <tr><td>No leak (false alarms; 5% is right)</td><td>4%</td><td>5%</td><td>5%</td></tr>
+          </table>
+          <p style="font-size:0.85rem">Share of 5,000 planted studies flagged at the 5% level; cut-offs set on 5,000 other studies with nothing planted. Highlighted = the test built for that shape.</p>
+          <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin:1.2rem 0 0.3rem">One change at a time</p>
+          <table class="dl-table">
+            <tr><th>Run</th><th>Deals</th><th>Top 5% vs. chance</th><th>p</th><th>Bottom 5%, p</th><th>Mean rank</th></tr>
+            <tr class="dl-win"><td><strong>Main run</strong> (M4, days &minus;15 to &minus;1, same firm and quarter-end status)</td><td>323</td><td>11 vs. 16.2</td><td>0.93</td><td>21, p 0.12</td><td>45.6</td></tr>
+            <tr><td>Days &minus;10 to &minus;1 instead</td><td>323</td><td>14 vs. 16.2</td><td>0.72</td><td>22, p 0.09</td><td>46.3</td></tr>
+            <tr><td>Random dates also kept 15+ days before any deal</td><td>323</td><td>11 vs. 16.2</td><td>0.92</td><td>28, p 0.00</td><td>43.8</td></tr>
+            <tr><td>Raw % run-up (not scaled by the stock's noise)</td><td>323</td><td>16 vs. 16.2</td><td>0.53</td><td>24, p 0.03</td><td>45.4</td></tr>
+            <tr><td>Model M1 (stock minus SPY)</td><td>323</td><td>15 vs. 16.2</td><td>0.63</td><td>29, p 0.00</td><td>46.9</td></tr>
+            <tr><td>Model M2 (market model)</td><td>323</td><td>16 vs. 16.2</td><td>0.53</td><td>30, p 0.00</td><td>46.7</td></tr>
+            <tr><td>Compared with all of the firm's random dates</td><td>323</td><td>12 vs. 16.2</td><td>0.89</td><td>22, p 0.08</td><td>45.6</td></tr>
+            <tr><td>Compared with the same firm and year only</td><td>265</td><td>9 vs. 13.2</td><td>0.86</td><td>24, p 0.00</td><td>43.1</td></tr>
+            <tr><td>Compared with the same firm and calendar month</td><td>300</td><td>12 vs. 15.0</td><td>0.73</td><td>19, p 0.10</td><td>44.4</td></tr>
+            <tr><td>Same-day deals kept together in the simulations</td><td>323</td><td>11 vs. 16.2</td><td>0.91</td><td>21, p 0.12</td><td>45.6</td></tr>
+            <tr><td>Without Feb&ndash;Apr 2020 (COVID crash)</td><td>315</td><td>10 vs. 15.8</td><td>0.95</td><td>19, p 0.22</td><td>45.6</td></tr>
+            <tr><td>Extreme = top / bottom 10%</td><td>323</td><td>31 vs. 32.3</td><td>0.61</td><td>45, p 0.01</td><td>45.6</td></tr>
+            <tr><td>Extreme = top / bottom 1%</td><td>323</td><td>3 vs. 3.2</td><td>0.56</td><td>9, p 0.00</td><td>45.6</td></tr>
+            <tr><td>Contracts only</td><td>255</td><td>7 vs. 12.8</td><td>0.97</td><td>19, p 0.05</td><td>44.4</td></tr>
+            <tr><td>Arms sales only</td><td>70</td><td>4 vs. 3.5</td><td>0.45</td><td>2, p 0.86</td><td>50.1</td></tr>
+            <tr><td>Contracts: new awards</td><td>78</td><td>1 vs. 3.9</td><td>0.98</td><td>3, p 0.75</td><td>44.0</td></tr>
+            <tr><td>Contracts: modifications</td><td>175</td><td>6 vs. 8.8</td><td>0.87</td><td>16, p 0.01</td><td>44.5</td></tr>
+            <tr><td>Large deals (5%+ of revenue)</td><td>67</td><td>2 vs. 3.4</td><td>0.85</td><td>5, p 0.25</td><td>41.5</td></tr>
+            <tr><td>Big four only</td><td>161</td><td>6 vs. 8.1</td><td>0.81</td><td>5, p 0.91</td><td>50.4</td></tr>
+            <tr><td>Mid-caps only</td><td>162</td><td>5 vs. 8.1</td><td>0.90</td><td>16, p 0.00</td><td>40.8</td></tr>
+            <tr><td>2018&ndash;2026 only</td><td>206</td><td>8 vs. 10.3</td><td>0.81</td><td>16, p 0.05</td><td>46.0</td></tr>
+            <tr><td>Trading volume (V2)</td><td>323</td><td>14 vs. 16.2</td><td>0.72</td><td>14, p 0.72</td><td>49.5</td></tr>
+          </table>
+          <p style="font-size:0.85rem">Each row changes one thing from the main run; 4,000 random-date studies each (10,000 for the main run). Rows with fewer deals drop deals whose comparison group has under 50 random dates.</p>
+          <p><strong>What the main test shows:</strong></p>
+          <p>(1) <strong>No run-up.</strong> 11 of 323 deals land in their company's top 5%, against 16 by chance (p = 0.93). No firm has more than chance, volume is normal, and none of the 21 one-change runs finds a run-up (lowest p 0.45). The test would catch a 5% run-up on about 9% of deals, a 0.5% run-up on every deal (mean rank, 90%), or a 4% run-up on one company's deals (by company, 84%). One or two leaked deals can't be ruled out with public price data.</p>
+          <p>(2) <strong>Deals sit slightly below normal, in the middle, not the tail.</strong> The average deal ranks at 45.6 instead of 50 (p = 0.003), while the bottom-5% count is not significant (21 vs. 16, p = 0.12). It sits in the mid-caps (Huntington Ingalls 39, Textron 39, Leidos 40, Boeing 40; mid-caps overall 40.8) and in contracts (44.4); the big four (50.4) and arms sales (50.1) are normal. This is the drift-down the supporting tests also find. It is the wrong direction for a leak, and its cause is not confirmed (A1: contract dates are USAspending action dates).</p>
+          <p>(3) <strong>Every deal's trace is clean.</strong> A deal counts only if no other deal of the same company went public in its 15-day trace and no earnings release falls in days &minus;15 to +5, which leaves 323 of 968 deals. Random dates pass the same screens, so the only difference between a deal and a random date is the deal. Keeping random dates 15 days clear of upcoming deals as well gives the same answer.</p>
+          <p>(4) <strong>Deals on the same day.</strong> Some deals at different firms share a day 0, and firms' leftover moves are correlated (from &minus;0.68 to +0.38, about 0 on average). Keeping same-day deals together in the simulations leaves the answer unchanged (p = 0.91).</p>
+          <p style="font-size:0.85rem">Script: <code>defense-leakage/scripts/trace_test.py</code> (outputs <code>data/full/trace_*.csv</code>); figures: <code>scripts/trace_figures.py</code>.</p>`
+        },
+        {
+          label: "Step 5: Supporting Tests (method check)",
           heading: "Method check: plant a known run-up, see which test finds it",
-          body: `<div class="dl-callout" style="--c:#8a8984"><strong>METHOD CHECK, not the findings.</strong> Test studies built from real trading days with no deal. They decide which model to trust and how big a leak it could catch. The findings are in the next section.</div>
+          body: `<div class="dl-callout" style="--c:#8a8984"><strong>SUPPORTING TESTS: METHOD CHECK.</strong> Five more tests on days &minus;10 to &minus;1, run on 426 deals (same-firm deals within 10 trading days merged; earnings screen &minus;10 to +5). Test studies built from real trading days with no deal. They decide which model to trust and how big a leak it could catch. The findings are in the next section.</div>
           <p>To score a model you need to know which deals leaked, and for real deals nobody knows. So the answer is planted: start from days where nothing happened, add a run-up of known size, and see which tests find it. This is the standard way to test event-study methods (Brown &amp; Warner 1985).</p>
           <div class="dl-steps">
             <div class="dl-step"><span class="n">Step 1</span><b>Start with real no-deal days</b>600 test studies, each 426 ordinary trading days drawn with the real firm, year and quarter-end mix.</div>
@@ -5338,9 +5422,9 @@ const projects = [
           <div class="dl-callout" style="--c:#2c7986"><strong>Decision.</strong> M4 is the main price model: as quiet as M3 without holding the firm's own stock. M1 stays as the baseline and V2 as the volume model. The verdict reports three tests side by side: the <strong>average test</strong> (every deal), the <strong>firm-by-firm test</strong> (one company) and the <strong>leak-share test</strong> (a few deals), with the <strong>outlier count</strong> as the plain-language check. The average alone is the weakest choice whenever a leak is concentrated.</div>`
         },
         {
-          label: "Step 5: Results (real deals)",
+          label: "Step 5: Supporting Tests (results)",
           heading: "The 426 real deals: on average, by company, by deal",
-          body: `<div class="dl-callout" style="--c:#2a78d6"><strong>REAL DATA: the findings.</strong> Everything in this section is the 426 actual deals, run through the models picked in the method check.</div>
+          body: `<div class="dl-callout" style="--c:#2a78d6"><strong>REAL DATA: supporting tests.</strong> The 426 actual deals over days &minus;10 to &minus;1, run through the five supporting tests. They agree with the main test.</div>
           <p><strong>The scorecard first,</strong> then one chart for each way of asking. Every p-value compares the real deals with ordinary days; under 0.05 would mean a run-up.</p>
           <table class="dl-table">
             <tr><th>Test (days &minus;10 to &minus;1)</th><th>Price (M4)</th><th>Volume (V2)</th></tr>
@@ -5373,7 +5457,7 @@ const projects = [
         {
           label: "Step 6: Sensitivity",
           heading: "Change one thing, re-run everything, see if the verdict moves",
-          body: `<div class="dl-callout" style="--c:#2a78d6"><strong>REAL DATA.</strong> The verdict being tested: <em>no run-up before the news on average, at any one firm, or in a group of deals</em> (M4, days &minus;10 to &minus;1). Each run below changes one input or assumption, re-runs all five tests plus the drift-down count with the same calibration, and is compared to that verdict. The section goes: the 44 runs at a glance, what drives the few flags, the standout deals in the press, the date and drift-down questions, Textron, and every assumption scored.</div>
+          body: `<div class="dl-callout" style="--c:#2a78d6"><strong>REAL DATA.</strong> The main test's one-change runs are in Step 5. This section stress-tests the supporting tests. The verdict being tested: <em>no run-up before the news on average, at any one firm, or in a group of deals</em> (M4, days &minus;10 to &minus;1). Each run below changes one input or assumption, re-runs all five tests plus the drift-down count with the same calibration, and is compared to that verdict. The section goes: the 44 runs at a glance, what drives the few flags, the standout deals in the press, the date and drift-down questions, Textron, and every assumption scored.</div>
           <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin:1.2rem 0 0.3rem">1 &middot; The 44 runs at a glance</p>
           <div class="dl-fig"><img src="assets/defense-leakage/step6_grid.png" alt="Table of p-values: 44 sensitivity runs by 6 tests, colored where p is below 0.05"><div class="dl-notes"><h4>How to read it</h4><div class="dl-key"><i class="" style="background:#f1f0ec"></i><span><b>Grey cell:</b> p &ge; 0.05, nothing flagged.</span></div><div class="dl-key"><i class="" style="background:#f6b99c"></i><span><b>Light orange:</b> run-up flagged at p 0.01&ndash;0.05. <b>Dark orange:</b> p &lt; 0.01.</span></div><div class="dl-key"><i class="" style="background:#bdb5ee"></i><span><b>Purple:</b> more deals in the bottom 5% than chance (the drift-down).</span></div><div class="dl-key"><i class="" style="background:#52514e"></i><span><b>Rows:</b> one change from the main run (top row), grouped by what changed; n = deals used.</span></div><div class="dl-take"><b>What it tells us:</b> The average and firm-by-firm tests never flag a run-up in any of the 44 runs (lowest p 0.39 and 0.12). The outlier count flags only when deals with earnings nearby are put back, which shows the earnings screen is doing its job. The flags that remain sit in the extreme p-value test, which reacts to the 2&ndash;3 most extreme deals; the table below finds them.</div></div></div>
           <p style="font-size:0.85rem">Outlier count here uses the exact binomial p (main run 0.23; the simulation version in Step 5 gives 0.15). Leak-share uses a tail-safe null density (2% Student-t), because the original version let one March 2020 deal far outside the ordinary-day range drive the result on its own. Script: <code>defense-leakage/scripts/step6_sensitivity.py</code>.</p>
@@ -5434,7 +5518,7 @@ const projects = [
           <p style="font-size:0.85rem">Outputs: <code>defense-leakage/data/full/step6_*.csv</code>; follow-up on the flags: <code>scripts/step6_crash_check.py</code>; figures: <code>scripts/step6_figures.py</code>. Full notes: <code>defense-leakage/STEP6_SENSITIVITY.md</code>.</p>`
         }
       ],
-      reflection: `Progress snapshot as of Nov. 24, 2026. Next, Step 7 (present and defend): one page that states the answer to the question as asked, walks through the evidence in order (average, firm, deal), and lists what public price data can and can't rule out. Open items to carry there: the USAspending dating limit on contract modifications, the General Dynamics March 2025 and Textron 2011 deals, and the losing bidders on competitive awards.`
+      reflection: `Progress snapshot as of Dec. 7, 2026. The main test now ranks each deal's 15-day run-up among random dates from its own company's history and counts the deals in the top 5%: 11 of 323, against 16 by chance. Next, Step 7 (present and defend): state the answer, walk through the evidence in order (deal by deal, by company, on average), and list what public price data can and can't rule out. Open items to carry there: the slight below-normal lean in mid-cap contracts, the USAspending dating limit, and the losing bidders on competitive awards.`
     }
   },
   {

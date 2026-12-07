@@ -43,3 +43,10 @@ Study period pushed back from 2018 to **Jan 2010 - Oct 2026** (same firms, same 
 - `step6_figures.py`: `step5_decomp/deal_paths/volume/real_pvals/events.png` and `step6_grid/shift/drift.png`.
 - `site_step6_edits.py`: the index.html edits for this step (applied to the working copy and to the committed copy).
 - Notes and results: `STEP6_SENSITIVITY.md`.
+
+## Main test: random-date traces (2026-12-07)
+- `trace_test.py`: each deal's 15-day trace (days −15..−1, M4) ranked against every eligible random date in the same firm's history (same screens as a deal, same quarter-end status, all years); top-5% count, bottom-5% count, mean rank, by-firm test, against 10,000 random-date studies; earnings method check, planted run-ups, 21 one-change runs. About 1 minute. Outputs `data/full/trace_*`.
+- `trace_figures.py`: `../assets/defense-leakage/trace_fan/ranks/counts/firms/power.png`.
+- `site_trace_edits.py`: the index.html edits (applied to the working copy and the committed copy).
+- `full_study.main(return_state=True)` now also returns `ev_all` (every deal over the size cut-off, before merging).
+- Notes, design and the problems fixed along the way: `TRACE_TEST.md`.

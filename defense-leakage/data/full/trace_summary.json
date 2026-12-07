@@ -1,0 +1,104 @@
+{
+ "main": {
+  "n": 323,
+  "n_firms": 9,
+  "alpha": 0.05,
+  "expected": 16.150000000000002,
+  "k_up": 11,
+  "k_dn": 21,
+  "p_up_sim": 0.9303069693030697,
+  "p_dn_sim": 0.1197880211978802,
+  "p_up_binom": 0.9325577562022227,
+  "p_dn_binom": 0.1346229502027079,
+  "null_k_up_90": [
+   10.0,
+   23.0
+  ],
+  "null_k_sd": 3.8823420238304607,
+  "binom_k_sd": 3.9169503443367777,
+  "mean_rank": 45.596351619182514,
+  "p_rank_up": 0.9969003099690031,
+  "p_rank_dn": 0.0031996800319968005,
+  "chi2": 29.75541795665635,
+  "p_chi2_sim": 0.053594640535946404,
+  "p_chi2_asym": 0.05499482480417731,
+  "firm_min_p": 0.35306469353064696,
+  "firm_top": "GD",
+  "firm_min_p_adj": 0.9163083691630837,
+  "label": "Main: M4, days -15..-1, firm x quarter-end",
+  "model": "M4",
+  "window": "pre15",
+  "match": "fqe",
+  "scaled": true,
+  "fallback_blocks": 0,
+  "n_blocks": 323,
+  "min_null_size": 209
+ },
+ "funnel": {
+  "deals_ge_1pct_one_per_firm_day": 968,
+  "in_study_period": 968,
+  "isolated": 505,
+  "isolated_no_earnings": 332,
+  "clean_with_price_history": 323,
+  "random_dates_per_firm": {
+   "LMT": 803,
+   "RTX": 457,
+   "NOC": 2195,
+   "GD": 1783,
+   "HII": 1428,
+   "LHX": 2340,
+   "LDOS": 2724,
+   "BA": 1647,
+   "TXT": 2272,
+   "BAH": 2558,
+   "KTOS": 2815
+  },
+  "firms_with_deals": [
+   "BA",
+   "GD",
+   "HII",
+   "LDOS",
+   "LHX",
+   "LMT",
+   "NOC",
+   "RTX",
+   "TXT"
+  ],
+  "random_dates_per_firm_strict": {
+   "LMT": 297,
+   "RTX": 240,
+   "NOC": 1649,
+   "GD": 1268,
+   "HII": 837,
+   "LHX": 2053,
+   "LDOS": 2583,
+   "BA": 1035,
+   "TXT": 1912,
+   "BAH": 2548,
+   "KTOS": 2815
+  }
+ },
+ "earnings_check": [
+  {
+   "model": "M4",
+   "mean": 0.6057866184448463,
+   "size": 553
+  },
+  {
+   "model": "V2",
+   "mean": 0.5009041591320073,
+   "size": 553
+  }
+ ],
+ "flag_at": 23,
+ "n_sims": 10000,
+ "trace": [
+  -15,
+  -1
+ ],
+ "earn_screen": [
+  -15,
+  5
+ ],
+ "strict_gap": 15
+}

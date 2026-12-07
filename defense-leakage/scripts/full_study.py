@@ -190,6 +190,7 @@ def main(return_state=False):
     stage = {"candidates_100m": len(ev)}
     ev = ev[ev.pct_rev >= PCT_MIN].copy()
     stage["size_ge_1pct"] = len(ev)
+    ev_all = ev.copy()  # every deal over the size cut-off, before merging (trace_test.py builds its own sample)
     ev["earnings_near"] = [bool(((E[t] - d >= -10) & (E[t] - d <= 5)).any()) for t, d in zip(ev.tic, ev.d0)]
     # merge same-firm clusters (any type) <= 10 trading days apart; keep the largest by pct_rev
     ev = ev.sort_values(["tic", "d0"])
@@ -241,7 +242,7 @@ def main(return_state=False):
                 pool[(t, int(y), q)] = [s for s in (series(ret, logv, peers, t, int(j)) for j in pick) if s is not None]
     print("placebo pools:", len(pool), "firm-years,", sum(len(v) for v in pool.values()), "ordinary days")
     if return_state:
-        return dict(kept=kept, pool=pool, dates=dates, earn_ev=earn_ev, E=E)
+        return dict(kept=kept, pool=pool, dates=dates, earn_ev=earn_ev, E=E, ev_all=ev_all, stage=stage)
 
     def placebo(tics, years, model, w, qends):
         keys = list(zip(tics, years, qends))

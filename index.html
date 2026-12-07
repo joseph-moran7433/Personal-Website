@@ -1849,6 +1849,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/nyc-explorer/explorer.css?v=20261103">
+  <link rel="stylesheet" href="assets/defense-leakage/poster.css?v=20261207">
 </head>
 <body>
 
@@ -5132,6 +5133,7 @@ const projects = [
     id: 10,
     date: "Currently working on it",
     sortKey: 202611,
+    poster: "dl",  // opens on the one-screen poster (assets/defense-leakage/poster.js)
     title: "Do Defense Stocks Move Before the Deal?",
     desc: "MA491 project three: an event study testing whether defense stock prices or trading volume move abnormally in the days before large DoD contract awards and arms sale notifications are made public. Main test: each deal's 15 trading days before the news are ranked against 15-day stretches from random dates in the same company's own history. If deals were ordinary, 5% would land in the top 5%. Of 323 deals at 9 firms (2010&ndash;2026), 11 do (16 by chance): no run-up on average, at any one company, or deal by deal.",
     tags: ["Event Study", "Python", "war.gov", "USAspending", "yfinance"],
@@ -6480,6 +6482,9 @@ function openDetail(id) {
 // array, or built on the fly like buildRestaurantStatsProject()) and renders
 // it into #detail-content. Split out from openDetail() so a dynamically
 // computed project can reuse the exact same case-study look for free.
+// id for each detail section, so a poster can link straight to it
+window.dlSectionSlug = s => 'sec-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
 function renderProjectDetail(p) {
   const d = p.detail;
 
@@ -6507,7 +6512,7 @@ function renderProjectDetail(p) {
           <div class="stat-callout-label">${st.label}</div>
         </div>`).join('')}</div>`;
     }
-    sectionsHTML += `<div class="detail-section">
+    sectionsHTML += `<div class="detail-section" id="${window.dlSectionSlug(s.label)}">
       <div class="detail-section-label">${s.label}</div>
       <h3>${s.heading}</h3>
       ${s.body}
@@ -6536,6 +6541,8 @@ function renderProjectDetail(p) {
   document.getElementById('project-detail').classList.add('open');
   document.getElementById('main-site').classList.add('hidden');
   window.scrollTo(0, 0);
+  document.getElementById('project-detail').scrollTop = 0;
+  if (window.DLPoster) { if (p.poster === 'dl') window.DLPoster.mount(); else window.DLPoster.unmount(); }
   lucide.createIcons();
 }
 
@@ -9796,5 +9803,7 @@ lucide.createIcons();
 <script src="assets/nyc-explorer/models6.js?v=20261103"></script>
 <script src="assets/nyc-explorer/rising_tool.js?v=20261103"></script>
 <script src="assets/nyc-explorer/explorer.js?v=20261103"></script>
+<script src="assets/defense-leakage/poster_data.js?v=20261207"></script>
+<script src="assets/defense-leakage/poster.js?v=20261207"></script>
 </body>
 </html>

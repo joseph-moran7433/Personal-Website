@@ -50,3 +50,8 @@ Study period pushed back from 2018 to **Jan 2010 - Oct 2026** (same firms, same 
 - `site_trace_edits.py`: the index.html edits (applied to the working copy and the committed copy).
 - `full_study.main(return_state=True)` now also returns `ev_all` (every deal over the size cut-off, before merging).
 - Notes, design and the problems fixed along the way: `TRACE_TEST.md`.
+
+## One-screen poster (2026-12-07)
+Opening the project shows a poster that fits one laptop screen (`assets/defense-leakage/poster.js`, `poster.css`): verdict, how the test works, an interactive dot chart of every deal's rank (hover a dot for the deal; filter by firm group, deal type, size or a single firm and the top-5% count and exact binomial p re-compute), results by company, method checks, stress test, and links that jump to each detailed section ("Back to poster" returns).
+- `scripts/poster_data.py` writes `assets/defense-leakage/poster_data.js` from the `trace_test.py` outputs (re-run it after re-running the test).
+- `scripts/site_poster_edits.py`: the index.html hooks (section ids, `poster: "dl"` on the project, script and CSS tags).

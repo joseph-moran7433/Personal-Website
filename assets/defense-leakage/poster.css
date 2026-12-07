@@ -1,0 +1,119 @@
+/* One-screen poster for "Do Defense Stocks Move Before the Deal?" (poster.js). */
+#project-detail.dlp-mode { overflow: hidden; }
+#project-detail.dlp-mode .detail-hero,
+#project-detail.dlp-mode .detail-body { display: none; }
+#project-detail:not(.dlp-mode) #dlp-poster { display: none; }
+#project-detail .detail-section { scroll-margin-top: 90px; }
+
+.dlp {
+  --b: #2a78d6; --o: #eb6834; --pu: #6250d6; --g: #1baf7a; --ink: #1b1e24; --mu: #5c6470; --fa: #9aa1ab;
+  --line: rgba(20,24,30,0.10); --card: #ffffff; --tint: #f0eee7;
+  height: calc(100vh - var(--dlp-nav, 72px));
+  box-sizing: border-box;
+  padding: 0.9em 1.5em 0.8em;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.75em;
+  font-family: var(--font-body, 'DM Sans', system-ui, sans-serif);
+  color: var(--ink);
+  font-size: var(--dlp-fs, 14px);
+  line-height: 1.35;
+  overflow: hidden;
+}
+.dlp a, .dlp button { font: inherit; }
+.dlp-link { color: var(--accent, #2c7986); background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; font-size: 0.86em; white-space: nowrap; }
+.dlp-link:hover { text-decoration: underline; }
+
+/* header */
+.dlp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.4em; align-items: stretch; }
+.dlp-kicker { font-size: 0.72em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fa); margin-bottom: 0.15em; }
+.dlp-title { font-family: var(--font-display, 'Instrument Serif', Georgia, serif); font-weight: 400; font-size: 2.45em; line-height: 1.02; margin: 0; letter-spacing: -0.01em; }
+.dlp-title em { color: var(--o); font-style: italic; }
+.dlp-dek { margin: 0.35em 0 0; color: var(--mu); font-size: 0.98em; max-width: 62em; }
+.dlp-verdict { background: #13161b; color: #e8eaed; border-radius: 0.8em; padding: 0.75em 1.2em; min-width: 21em; max-width: 27em; display: flex; flex-direction: column; justify-content: center; }
+.dlp-verdict small { font-size: 0.68em; letter-spacing: 0.16em; text-transform: uppercase; color: #8a9099; }
+.dlp-verdict b { font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: 2.05em; line-height: 1.05; color: #fff; }
+.dlp-verdict span { font-size: 0.9em; color: #c9ccd1; margin-top: 0.2em; }
+.dlp-verdict span strong { color: #f3a27c; }
+
+/* body columns */
+.dlp-body { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 2.05fr) minmax(0, 1.08fr); gap: 0.9em; min-height: 0; }
+.dlp-col { display: flex; flex-direction: column; gap: 0.75em; min-height: 0; }
+.dlp-card { background: var(--card); border: 1px solid var(--line); border-radius: 0.75em; padding: 0.7em 0.9em; min-height: 0; }
+.dlp-card h3 { margin: 0 0 0.35em; font-size: 0.72em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mu); font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6em; }
+.dlp-card h3 .dlp-link { letter-spacing: 0; text-transform: none; font-size: 1.15em; }
+.dlp-card p { margin: 0.2em 0; font-size: 0.9em; }
+.dlp-grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+
+.dlp-steps { display: flex; flex-direction: column; gap: 0.55em; }
+.dlp-step { display: grid; grid-template-columns: 1.9em minmax(0, 1fr); gap: 0.55em; align-items: start; }
+.dlp-step i { font-style: normal; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--tint); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 0.9em; }
+.dlp-step b { display: block; font-size: 0.95em; }
+.dlp-step span { font-size: 0.84em; color: var(--mu); }
+.dlp-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35em 0.7em; margin: 0.2em 0 0.3em; }
+.dlp-facts div { font-size: 0.8em; color: var(--mu); line-height: 1.2; }
+.dlp-facts b { display: block; font-size: 1.55em; color: var(--ink); font-weight: 600; line-height: 1.1; }
+
+/* chart */
+.dlp-chart { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; padding-bottom: 0.5em; }
+.dlp-chart-title { font-family: var(--font-display, Georgia, serif); font-size: 1.45em; line-height: 1.1; margin: 0 0 0.15em; }
+.dlp-chart-sub { font-size: 0.85em; color: var(--mu); margin: 0 0 0.45em; }
+.dlp-chips { display: flex; flex-wrap: wrap; gap: 0.35em; margin-bottom: 0.4em; }
+.dlp-chip { border: 1px solid var(--line); background: var(--tint); color: var(--ink); border-radius: 999px; padding: 0.22em 0.75em; font-size: 0.82em; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.dlp-chip:hover { border-color: var(--ink); }
+.dlp-chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.dlp-svgwrap { position: relative; flex: 1 1 auto; min-height: 0; }
+.dlp-svgwrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dlp-dot { transition: transform 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.35s, r 0.55s; cursor: pointer; stroke: #fff; stroke-width: 1; }
+.dlp-dot:hover, .dlp-dot.hot { stroke: var(--ink); stroke-width: 2; }
+.dlp-axis text { font-size: 11px; fill: #5c6470; font-family: var(--font-body, sans-serif); }
+.dlp-axis text.halo { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; fill: #1b1e24; }
+.dlp-read { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5em; margin-top: 0.45em; }
+.dlp-read div { background: var(--tint); border-radius: 0.55em; padding: 0.35em 0.6em; font-size: 0.8em; color: var(--mu); line-height: 1.2; }
+.dlp-read b { display: block; color: var(--ink); font-size: 1.6em; font-weight: 600; line-height: 1.1; }
+.dlp-read b small { font-size: 0.55em; font-weight: 500; color: var(--mu); }
+.dlp-read .up b { color: var(--o); }
+.dlp-read .dn b { color: var(--pu); }
+.dlp-verdict-line { font-size: 0.86em; margin-top: 0.35em; color: var(--ink); min-height: 1.2em; }
+
+/* firm strip */
+.dlp-firms { display: flex; flex-direction: column; gap: 0.12em; margin: 0.1em 0 0.25em; }
+.dlp-firm { display: grid; grid-template-columns: 8.4em minmax(0, 1fr) 2.6em; white-space: nowrap; align-items: center; gap: 0.45em; font-size: 0.8em; cursor: pointer; border-radius: 0.35em; padding: 0.05em 0.25em; }
+.dlp-firm:hover, .dlp-firm.on { background: var(--tint); }
+.dlp-firm.on { outline: 1.5px solid var(--ink); }
+.dlp-firm .track { position: relative; height: 0.9em; }
+.dlp-firm .rng { position: absolute; top: 0.25em; height: 0.4em; background: #dcdad3; border-radius: 1em; }
+.dlp-firm .exp { position: absolute; top: 0; width: 2px; height: 0.9em; background: var(--ink); }
+.dlp-firm .dot { position: absolute; top: 0.05em; width: 0.8em; height: 0.8em; margin-left: -0.4em; border-radius: 50%; background: var(--b); border: 1.5px solid #fff; }
+.dlp-firm em { font-style: normal; color: var(--mu); text-align: right; }
+.dlp-mini { font-size: 0.78em; color: var(--mu); }
+.dlp-big { font-size: 1.5em; font-weight: 600; line-height: 1.1; }
+.dlp-checks { display: flex; flex-direction: column; gap: 0.3em; }
+.dlp-check { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 0.5em; align-items: center; font-size: 0.82em; color: var(--mu); line-height: 1.2; }
+.dlp-check b { font-size: 1.35em; color: var(--g); font-weight: 700; text-align: right; }
+
+/* footer */
+.dlp-foot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1em; align-items: center; border-top: 1px solid var(--line); padding-top: 0.55em; }
+.dlp-bottom { font-size: 0.88em; }
+.dlp-bottom b { color: var(--ink); }
+.dlp-bottom span { color: var(--mu); }
+.dlp-nav { display: flex; flex-wrap: wrap; gap: 0.3em; justify-content: flex-end; }
+.dlp-nav button { border: 1px solid var(--line); background: var(--card); border-radius: 0.45em; padding: 0.25em 0.6em; font-size: 0.78em; cursor: pointer; color: var(--ink); }
+.dlp-nav button:hover { border-color: var(--accent, #2c7986); color: var(--accent, #2c7986); }
+.dlp-nav button.full { background: var(--accent, #2c7986); color: #fff; border-color: var(--accent, #2c7986); }
+
+/* tooltip */
+.dlp-tip { position: fixed; z-index: 400; pointer-events: none; background: #13161b; color: #e8eaed; border-radius: 0.5em; padding: 0.5em 0.7em; font-size: 12.5px; line-height: 1.35; max-width: 320px; box-shadow: 0 6px 24px rgba(0,0,0,0.25); opacity: 0; transition: opacity 0.12s; font-family: var(--font-body, sans-serif); }
+.dlp-tip.on { opacity: 1; }
+.dlp-tip b { color: #fff; }
+.dlp-tip .r { color: #f3a27c; }
+
+/* back-to-poster button (shown in the detailed view) */
+#dlp-back { position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 160; display: none; align-items: center; gap: 0.45rem; background: #13161b; color: #fff; border: 0; border-radius: 999px; padding: 0.65rem 1.1rem; font: 600 0.85rem var(--font-body, sans-serif); cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
+
+/* small or short screens: let it scroll rather than crush */
+@media (max-width: 980px), (max-height: 560px) {
+  #project-detail.dlp-mode { overflow-y: auto; }
+  .dlp { height: auto; overflow: visible; }
+  .dlp-head, .dlp-body, .dlp-foot { grid-template-columns: 1fr; }
+  .dlp-svgwrap { height: 320px; flex: none; }
+  .dlp-nav { justify-content: flex-start; }
+}
